@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soon YouTube Video Development Tool</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="bg-noise" aria-hidden="true"></div>
+    <div class="lock-screen" id="lock-screen">
+      <div class="lock-card">
+        <div class="lock-logo">
+          <img src="assets/soon-logo.jpg" alt="Soon logo" />
+        </div>
+        <h2>Enter Access Code</h2>
+        <p>Restricted tool. Please enter the password.</p>
+        <div class="lock-form">
+          <input type="password" id="lock-input" placeholder="Access code" />
+          <button type="button" id="lock-submit">UNLOCK</button>
+          <div class="lock-error" id="lock-error"></div>
+        </div>
+      </div>
+    </div>
+    <main class="app">
+      <header class="app-header">
+        <div class="logo-wrap">
+          <img src="assets/soon-logo.jpg" alt="Soon logo" />
+        </div>
+        <div class="header-copy">
+          <h1>Soon YouTube Video Development Tool</h1>
+          <p class="subhead">hooks hooks hooks</p>
+        </div>
+      </header>
+
+      <section class="terminal" aria-label="Development flow">
+        <div class="terminal-bar">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="terminal-title">/soon/views/milli</span>
+        </div>
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress-labels">
+            <span>PROGRESS</span>
+            <span id="progress-text">0%</span>
+          </div>
+          <div class="progress-shell">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-glow"></div>
+          </div>
+        </div>
+
+        <form id="dev-form" class="terminal-body">
+          <div class="prompt" data-step="0">
+            <p class="prompt-label">WHAT IS YOUR YOUTUBE TITLE?</p>
+            <input type="text" id="title" name="title" placeholder="Type the title" required />
+          </div>
+
+          <div class="prompt locked" data-step="1">
+            <p class="prompt-label">WHAT'S YOUR THUMBNAIL CONCEPT?</p>
+            <div class="upload">
+              <input type="file" id="thumbnail" name="thumbnail" accept="image/*" />
+              <div class="generate">
+                <input
+                  type="text"
+                  id="thumbnail-prompt"
+                  name="thumbnail-prompt"
+                  placeholder="Or generate: describe the thumbnail you want"
+                />
+                <button type="button" id="generate-thumbnail" class="ghost">
+                  GENERATE VARIANTS
+                </button>
+              </div>
+              <div class="variants" id="thumbnail-variants"></div>
+              <div class="upload-preview" id="thumbnail-preview">
+                <span>No image yet</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt locked" data-step="2">
+            <p class="prompt-label">PUT IN A REFERENCE TO A SUCCESSFUL VIDEO IN A SIMILAR STYLE</p>
+            <input
+              type="text"
+              id="reference"
+              name="reference"
+              placeholder="Paste a link or title"
+              required
+            />
+          </div>
+
+          <div class="prompt locked" data-step="3">
+            <p class="prompt-label">SCRIPT OUT THE INTRO</p>
+            <textarea
+              id="intro"
+              name="intro"
+              placeholder="First 10 seconds..."
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <div class="prompt locked" data-step="4">
+            <p class="prompt-label">MAIN CHARACTERS?</p>
+            <div class="characters">
+              <div class="character-card">
+                <input type="text" name="char1-name" placeholder="Character 1 name" required />
+                <input type="text" name="char1-topic" placeholder="What will they speak to in this video?" required />
+                <p class="mini-label">CAN THEY HELP US WITH GROWTH?</p>
+                <div class="growth-grid">
+                  <label class="pill">
+                    <input type="radio" name="char1-growth" value="Yes" required />
+                    <span>Yes</span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="char1-growth" value="No" required />
+                    <span>No</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="char1-social"
+                    placeholder="Social profile link"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="character-card optional">
+                <input type="text" name="char2-name" placeholder="Character 2 name (optional)" />
+                <input type="text" name="char2-topic" placeholder="What will they speak to in this video?" />
+                <p class="mini-label">CAN THEY HELP US WITH GROWTH?</p>
+                <div class="growth-grid">
+                  <label class="pill">
+                    <input type="radio" name="char2-growth" value="Yes" />
+                    <span>Yes</span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="char2-growth" value="No" />
+                    <span>No</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="char2-social"
+                    placeholder="Social profile link"
+                  />
+                </div>
+              </div>
+              <div class="character-card optional">
+                <input type="text" name="char3-name" placeholder="Character 3 name (optional)" />
+                <input type="text" name="char3-topic" placeholder="What will they speak to in this video?" />
+                <p class="mini-label">CAN THEY HELP US WITH GROWTH?</p>
+                <div class="growth-grid">
+                  <label class="pill">
+                    <input type="radio" name="char3-growth" value="Yes" />
+                    <span>Yes</span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="char3-growth" value="No" />
+                    <span>No</span>
+                  </label>
+                  <input
+                    type="text"
+                    name="char3-social"
+                    placeholder="Social profile link"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt locked" data-step="5">
+            <p class="prompt-label">WHAT ARE THE FIVE MAIN STORY BEATS AND HOW DO THEY CONNECT TO ONE ANOTHER?</p>
+            <div class="beats">
+              <input type="text" name="beat1" placeholder="Beat 1" required />
+              <input type="text" name="connect1" class="connector" placeholder="BUT/THEREFORE" required />
+              <input type="text" name="beat2" placeholder="Beat 2" required />
+              <input type="text" name="connect2" class="connector" placeholder="BUT/THEREFORE" required />
+              <input type="text" name="beat3" placeholder="Beat 3" required />
+              <input type="text" name="connect3" class="connector" placeholder="BUT/THEREFORE" required />
+              <input type="text" name="beat4" placeholder="Beat 4" required />
+              <input type="text" name="connect4" class="connector" placeholder="BUT/THEREFORE" required />
+              <input type="text" name="beat5" placeholder="Beat 5" required />
+            </div>
+          </div>
+
+          <div class="prompt locked" data-step="6">
+            <p class="prompt-label">FINAL SHEET</p>
+            <div class="sheet" id="sheet-preview"></div>
+            <button type="button" id="export-pdf" class="export" disabled>
+              EXPORT PDF
+            </button>
+          </div>
+        </form>
+        <audio id="wow-audio" src="assets/wow.mp3" preload="auto"></audio>
+      </section>
+    </main>
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+      <img id="lightbox-image" alt="Thumbnail preview" />
+    </div>
+
+    <script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
