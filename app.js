@@ -90,6 +90,8 @@ const updateProgress = () => {
 
 const updateSheetPreview = () => {
   const title = form.title.value.trim();
+  const altTitle1 = form["title-alt-1"].value.trim();
+  const altTitle2 = form["title-alt-2"].value.trim();
   const reference = form.reference.value.trim();
   const intro = form.intro.value.trim();
   const characters = [
@@ -127,6 +129,8 @@ const updateSheetPreview = () => {
   sheetPreview.innerHTML = `
     <h3>Project Sheet</h3>
     <div class="sheet-item"><strong>Title:</strong> <span>${title || "—"}</span></div>
+    <div class="sheet-item"><strong>Alt title 1:</strong> <span>${altTitle1 || "—"}</span></div>
+    <div class="sheet-item"><strong>Alt title 2:</strong> <span>${altTitle2 || "—"}</span></div>
     <div class="sheet-item"><strong>Thumbnail:</strong> <span>${state.thumbnailData ? (state.thumbnailSource || "Ready") : "—"}</span></div>
     <div class="sheet-item"><strong>Reference:</strong> <span>${reference || "—"}</span></div>
     <div class="sheet-item"><strong>Intro (10s):</strong> <span>${intro || "—"}</span></div>
@@ -307,12 +311,32 @@ const buildPdf = () => {
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(12);
+  const writeWrappedText = (text, x, maxWidth) => {
+    const lines = doc.splitTextToSize(text || "—", maxWidth);
+    const lineHeight = 6;
+    const blockHeight = lines.length * lineHeight;
+    ensureSpace(blockHeight + 4);
+    doc.text(lines, x, y);
+    y += blockHeight + 4;
+  };
+
   doc.setFont("helvetica", "bold");
   doc.text("Title:", 14, y);
   doc.setFont("helvetica", "normal");
   y += 8;
-  doc.text(form.title.value.trim() || "—", 14, y, { maxWidth: 180 });
-  y += 10;
+  writeWrappedText(form.title.value.trim(), 14, 180);
+  const altTitle1 = form["title-alt-1"].value.trim();
+  const altTitle2 = form["title-alt-2"].value.trim();
+  if (altTitle1) {
+    doc.setFontSize(11);
+    writeWrappedText(`Alt title 1: ${altTitle1}`, 14, 180);
+    doc.setFontSize(12);
+  }
+  if (altTitle2) {
+    doc.setFontSize(11);
+    writeWrappedText(`Alt title 2: ${altTitle2}`, 14, 180);
+    doc.setFontSize(12);
+  }
 
   if (state.thumbnailData) {
     ensureSpace(80);
@@ -350,16 +374,14 @@ const buildPdf = () => {
   doc.text("Reference:", 14, y);
   doc.setFont("helvetica", "normal");
   y += 8;
-  doc.text(form.reference.value.trim() || "—", 14, y, { maxWidth: 180 });
-  y += 10;
+  writeWrappedText(form.reference.value.trim(), 14, 180);
 
   ensureSpace(30);
   doc.setFont("helvetica", "bold");
   doc.text("Intro:", 14, y);
   doc.setFont("helvetica", "normal");
   y += 8;
-  doc.text(form.intro.value.trim() || "—", 14, y, { maxWidth: 180 });
-  y += 18;
+  writeWrappedText(form.intro.value.trim(), 14, 180);
 
   ensureSpace(24);
   doc.setFont("helvetica", "bold");
@@ -388,16 +410,15 @@ const buildPdf = () => {
   ].filter((char) => char.name || char.topic || char.growth || char.social);
 
   if (!pdfChars.length) {
-    doc.text("—", 18, y);
-    y += 10;
+    writeWrappedText("—", 18, 176);
   } else {
     pdfChars.forEach((char, index) => {
-      ensureSpace(12);
       const growthLabel =
         char.growth === "Yes" ? "good for growth" : char.growth === "No" ? "not good for growth" : "?";
       const line = `${index + 1}. ${char.name} — ${char.topic} — ${growthLabel} — ${char.social || "-"}`;
-      doc.text(line, 18, y, { maxWidth: 176 });
-      y += 8;
+      doc.setFontSize(11);
+      writeWrappedText(line, 18, 176);
+      doc.setFontSize(12);
     });
     y += 4;
   }
